@@ -16,6 +16,9 @@
 //  - "image_folder" + "counts"  Images named 1.jpg, 2.jpg, 1.png ... in that folder.
 //  - "links"        Buttons shown on the detail page. Copy the example line,
 //                   remove the // at the start, and fill in the label and url.
+//                   Add `"download": true` on links that download files or
+//                   releases so that project automatically appears on downloads.html.
+//                   Leave `"download": true` off for reference-only links.
 //                   Leave as [] if there are no links yet.
 //  - "text_links"   (Optional) Turns words in "description" into glowing
 //                   inline hyperlinks. Wrap the word(s) in [brackets] in the
@@ -125,7 +128,8 @@ The idea of this project lets people make and read their notes without being fac
       "links": [
         {
           "label": "Download on GitHub",
-          "url": "https://github.com/Bl4st01s3/CyberWeb/releases/tag/v1.0.0"
+          "url": "https://github.com/Bl4st01s3/CyberWeb/releases/tag/v1.0.0",
+          "download": true
         }
       ]
     },
@@ -149,7 +153,8 @@ The base of this mod was the standard, unmodded Voron StealthBurner straight fro
       "links": [
         {
           "label": "Download on Printables",
-          "url": "https://www.printables.com/model/1359730-stealthburner-grills-just-wanna-have-fun-mod"
+          "url": "https://www.printables.com/model/1359730-stealthburner-grills-just-wanna-have-fun-mod",
+          "download": true
         }
       ]
     }

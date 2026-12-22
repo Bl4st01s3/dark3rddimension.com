@@ -37,10 +37,13 @@ otherwise the JavaScript will break and the page will be blank!`,
         "mirror": "https://example.com/mirror"
       },
       "links": [
+        // Add `"download": true` so this link & project also show up on downloads.html
         {
           "label": "Download Files",
-          "url": "https://example.com/download"
+          "url": "https://example.com/download",
+          "download": true
         },
+        // Leave `"download": true` off for reference-only links (detail page only)
         {
           "label": "GitHub Repo",
           "url": "https://github.com/example/repo"

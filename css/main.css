@@ -1033,6 +1033,95 @@ h1 {
 }
 
 /* --------------------------------------------------------------------------
+   Downloads Page (downloads.html)
+   -------------------------------------------------------------------------- */
+
+.downloads-page {
+  padding: 6vh 6vw 8vh;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.downloads-hero h1 {
+  margin-top: 0.8rem;
+}
+
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+
+.download-card .tile-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.download-image-link {
+  display: block;
+}
+
+.download-card .tile-image-container {
+  height: 210px;
+}
+
+.download-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.download-meta .mono {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.download-cat {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  padding: 0.18rem 0.48rem;
+  border: 1px solid rgba(60, 246, 255, 0.32);
+  background: rgba(60, 246, 255, 0.08);
+}
+
+.download-title-link {
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.download-title-link:hover,
+.download-title-link:focus-visible {
+  color: var(--cyan);
+  text-shadow: var(--glow-c);
+  outline: none;
+}
+
+.download-summary {
+  flex: 1;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .downloads-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Shared Project Detail Page (project.html?id=...)
    -------------------------------------------------------------------------- */
 
