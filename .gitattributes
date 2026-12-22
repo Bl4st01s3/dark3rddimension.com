@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep consistent LF line endings across Windows and GitHub Pages
+* text=auto eol=lf

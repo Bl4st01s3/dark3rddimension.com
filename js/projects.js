@@ -43,7 +43,7 @@ Each button can also have either a built-in image, OR you can upload your own SV
 
 The way that the system is set up means that adding your own Python scripts to expand the system's abilities is as easy as writing the script following the instructions in PROTOCOLS/ACTIONS_PROTOCOL.md and dropping it into the right directory named after the tool, along with any other files that it needs to run.
 
-just for clarity the images seen for this project are AI generated however it does show what the unit looks like as i feed images of the unit into the AI and asked it to generate a clean mess free background, if the unit looked diffrent in the images then i wouldnt be using them`,
+Just for clarity, the images shown for this project are AI-generated; however, they accurately show what the unit looks like, as I fed real photos of the unit into the AI and asked it to generate a clean, mess-free background. If the unit looked different in the images, I wouldn't be using them.`,
       "status": "TESTING",
       "image_folder": "assets/CyberSynk",
       "counts": {
