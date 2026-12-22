@@ -1,6 +1,34 @@
+// ==========================================================================
+//  PROJECT CONFIG
+//  Every project here gets a tile on the home page AND its own detail page
+//  (project.html?id=<slug>). There is only ONE detail page file — it fills
+//  itself in from the information below.
+//
+//  Fields:
+//  - "slug"         Short web-friendly name used in the page address.
+//                   Lowercase, no spaces (use dashes). Must be unique.
+//  - "id"           Label shown on the tile, e.g. "ARCH 01".
+//  - "title"        Project name.
+//  - "description"  Full text. Leave a blank line between paragraphs.
+//                   The home page tile shows a short preview; the detail page
+//                   shows all of it.
+//  - "status"       Shown on the status chip.
+//  - "image_folder" + "counts"  Images named 1.jpg, 2.jpg, 1.png ... in that folder.
+//  - "links"        Buttons shown on the detail page. Copy the example line,
+//                   remove the // at the start, and fill in the label and url.
+//                   Leave as [] if there are no links yet.
+//  - "text_links"   (Optional) Turns words in "description" into glowing
+//                   inline hyperlinks. Wrap the word(s) in [brackets] in the
+//                   text (e.g. `found [here]`), then match them in "text_links":
+//                   - Single link: `"here": "https://..."`
+//                   - Multiple `[here]` in order: `"here": ["https://...", "https://..."]`
+//                   - Named links (order-independent): `[here|case]` -> `"case": "https://..."`
+// ==========================================================================
+
 const projectData = {
   "workbench": [
     {
+      "slug": "cybersynk",
       "id": "NODE 01",
       "title": "CyberSynk",
       "description": `The CyberSynk Command Console is an all-in-one console to control your entire desk setup, multiple PCs, WLED, and 3D printers (Klipper, Bambu, Prusa, and OctoPrint).
@@ -13,21 +41,26 @@ Each button has an easy-to-configure event chain that can be configured to make 
 
 Each button can also have either a built-in image, OR you can upload your own SVGs. SVGs are used so that the colours can be changed on a per-button basis AND can also change colour to indicate button states, along with the colour of the text and button border.
 
-The way that the system is set up means that adding your own Python scripts to expand the system's abilities is as easy as writing the script following the instructions in PROTOCOLS/ACTIONS_PROTOCOL.md and dropping it into the right directory named after the tool, along with any other files that it needs to run.`,
+The way that the system is set up means that adding your own Python scripts to expand the system's abilities is as easy as writing the script following the instructions in PROTOCOLS/ACTIONS_PROTOCOL.md and dropping it into the right directory named after the tool, along with any other files that it needs to run.
+
+just for clarity the images seen for this project are AI generated however it does show what the unit looks like as i feed images of the unit into the AI and asked it to generate a clean mess free background, if the unit looked diffrent in the images then i wouldnt be using them`,
       "status": "TESTING",
       "image_folder": "assets/CyberSynk",
       "counts": {
         "jpg": 2,
         "png": 1
       },
-      "link": "projects/cybersynk.html"
+      "links": [
+        // { "label": "GitHub", "url": "https://github.com/..." },
+      ]
     },
     {
+      "slug": "cybermouse",
       "id": "NODE 02",
       "title": "CyberMouse",
       "description": `The CyberMouse gives hand-gesture control to non-touchscreen computer monitors by using a webcam connected to a Raspberry Pi 5.
 
-The case for the Pi 5 was originally [original Case URL] and has been extensively modified to contain the Pi with the 26 TOPS version of the Raspberry Pi AI HAT+ and auxiliary cooling to make sure that the CPU fan built into the heatsink is constantly fed with cool outside ambient air.
+The case for the Pi 5 was originally the one found [here] and has been extensively modified to contain the Pi with the 26 TOPS version of the Raspberry Pi AI HAT+ and auxiliary cooling to make sure that the CPU fan built into the heatsink is constantly fed with cool outside ambient air.
 
 The CyberMouse takes the images (processing frames from the camera at 30 FPS) and then uses custom-trained AI models to track your upper body, head, and hands. It will then act as a mouse and trigger macros with hand gestures.
 
@@ -40,9 +73,15 @@ The CyberMouse main node is designed to handle one camera mounted on one screen,
         "jpg": 0,
         "png": 2
       },
-      "link": "projects/cybermouse.html"
+      "text_links": {
+        "here": "https://www.printables.com/model/1000296-raspberry-pi-5-case"
+      },
+      "links": [
+        // { "label": "Original Case", "url": "https://..." },
+      ]
     },
     {
+      "slug": "nova",
       "id": "NODE 03",
       "title": "NOVA",
       "description": `NOVA is an AI personal assistant that uses Python script tools to interact with the system and the world, meaning that it is safer to let loose on your whole system because each tool has built-in safety nets—so even if the AI hallucinates, the tool scripts won't let anything catastrophic happen.
@@ -60,11 +99,14 @@ NOVA will never run direct system commands, instead only interacting with the sy
         "jpg": 0,
         "png": 2
       },
-      "link": "projects/nova.html"
+      "links": [
+        // { "label": "GitHub", "url": "https://github.com/..." },
+      ]
     }
   ],
   "archive": [
     {
+      "slug": "cyberweb",
       "id": "ARCH 01",
       "title": "CyberWeb",
       "description": `The CyberWeb is software designed for taking notes in a manner that doesn't have you facing a wall of text.
@@ -75,10 +117,20 @@ Each header of the diagram can be set to a colour and shape, letting you colour-
 
 The idea of this project lets people make and read their notes without being faced with a big wall of text that can be difficult for people with dyslexia and those with ADHD, by letting you focus on and only see one small part of the notes at a time.`,
       "status": "ARCHIVED",
-      "images": ["assets/placeholder1.jpg"],
-      "link": "projects/cyberweb.html"
+      "image_folder": "assets/CyberWeb",
+      "counts": {
+        "jpg": 0,
+        "png": 2
+      },
+      "links": [
+        {
+          "label": "Download on GitHub",
+          "url": "https://github.com/Bl4st01s3/CyberWeb/releases/tag/v1.0.0"
+        }
+      ]
     },
     {
+      "slug": "grills-just-wanna-have-fun",
       "id": "ARCH 02",
       "title": "Grills Just Wanna Have Fun",
       "description": `The 'Grills Just Wanna Have Fun' StealthBurner Mod puts a hexagonal pattern grill over both the heatbreak fan and part cooling fan.
@@ -94,17 +146,35 @@ The base of this mod was the standard, unmodded Voron StealthBurner straight fro
         "jpg": 2,
         "png": 0
       },
-      "link": "projects/grills_just_wanna_have_fun_stealthburner_mod.html"
+      "links": [
+        {
+          "label": "Download on Printables",
+          "url": "https://www.printables.com/model/1359730-stealthburner-grills-just-wanna-have-fun-mod"
+        }
+      ]
     }
   ],
   "background_threads": [
     {
+      "slug": "streamerball",
       "id": "THRD 01",
-      "title": "AI Neural Net",
-      "description": "Experimental generative models for local deployment.",
-      "status": "SUSPENDED",
-      "images": ["assets/placeholder2.jpg", "assets/placeholder5.jpg"],
-      "link": "projects/neural-net.html"
+      "title": "StreamerBall",
+      "description": `The StreamerBall project is a 3D-printable Poké Ball with an ESP32 and a servo motor inside, powered by a battery. The idea is that the ball will react to events in a stream chat, acting as a background prop.
+
+The servo swings a weighted arm that shifts the centre of mass and makes the whole ball wobble, just like in the show and the games when a Pokémon is being caught.
+
+There is an option to add a button with an LED inside it, letting the button flash for extra on-screen accuracy and allowing for manual triggers.
+
+The project is still not finished, as I'm trying to work out how to fit all the electronics inside without making the ball massive. I'd also like to find a way to make the parts print without supports.
+
+The code also hasn't been written yet, as I want to finalise the hardware before moving on to the software.`,
+      "status": "AWAITING HARDWARE CONFIRMATION",
+      "image_folder": "assets/StreamerBall",
+      "counts": {
+        "jpg": 0,
+        "png": 3
+      },
+      "links": []
     }
   ]
 };

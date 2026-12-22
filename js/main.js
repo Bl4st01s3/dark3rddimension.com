@@ -1,6 +1,97 @@
 // Interactive Hologram stage (3D parallax, click transitions, and 3D model loading)
 // is managed in js/holo-viewer.js.
 
+// Shared inline text-link helpers (`[word]` or `[word|key]` matched against a `text_links` map)
+(function () {
+  const INLINE_LINK_RE = /\[([^\]|]+?)(?:\|([^\]]+?))?\]/g;
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function isSafeUrl(url) {
+    const trimmed = String(url ?? "").trim();
+    if (!trimmed) return false;
+    if (/^(https?:\/\/|\/|#|\.\.?\/)/i.test(trimmed)) return true;
+    return !/^[a-z][a-z0-9+.-]*:/i.test(trimmed);
+  }
+
+  function resolveTextLink(lookupKey, textLinks) {
+    if (!textLinks || typeof textLinks !== "object") return null;
+    if (Object.prototype.hasOwnProperty.call(textLinks, lookupKey)) {
+      return { key: lookupKey, value: textLinks[lookupKey] };
+    }
+    const lowerKey = lookupKey.toLowerCase();
+    const matchedKey = Object.keys(textLinks).find((k) => k.trim().toLowerCase() === lowerKey);
+    return matchedKey ? { key: matchedKey, value: textLinks[matchedKey] } : null;
+  }
+
+  function formatInlineLinks(rawText, textLinks, usageCounters = {}) {
+    const str = String(rawText ?? "");
+    if (!textLinks || typeof textLinks !== "object") {
+      return escapeHtml(str);
+    }
+
+    let out = "";
+    let lastIndex = 0;
+    INLINE_LINK_RE.lastIndex = 0;
+    let match;
+
+    while ((match = INLINE_LINK_RE.exec(str)) !== null) {
+      if (match.index > lastIndex) {
+        out += escapeHtml(str.slice(lastIndex, match.index));
+      }
+      const [full, label, explicitKey] = match;
+      const lookupKey = (explicitKey || label).trim();
+      const matched = resolveTextLink(lookupKey, textLinks);
+
+      let url = null;
+      if (matched) {
+        if (Array.isArray(matched.value)) {
+          const count = usageCounters[matched.key] || 0;
+          usageCounters[matched.key] = count + 1;
+          url = count < matched.value.length ? matched.value[count] : null;
+        } else {
+          url = matched.value;
+        }
+      }
+
+      if (url && isSafeUrl(url)) {
+        const cleanUrl = String(url).trim();
+        const isExternal = /^https?:\/\//i.test(cleanUrl);
+        const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+        out += `<a class="inline-holo-link" href="${escapeHtml(cleanUrl)}"${targetAttr}>${escapeHtml(label)}</a>`;
+      } else {
+        out += escapeHtml(full);
+      }
+
+      lastIndex = match.index + full.length;
+    }
+
+    if (lastIndex < str.length) {
+      out += escapeHtml(str.slice(lastIndex));
+    }
+    return out;
+  }
+
+  function stripInlineLinkMarkup(rawText, textLinks) {
+    const str = String(rawText ?? "");
+    if (!textLinks || typeof textLinks !== "object") return str;
+    return str.replace(INLINE_LINK_RE, (full, label, explicitKey) => {
+      const lookupKey = (explicitKey || label).trim();
+      const matched = resolveTextLink(lookupKey, textLinks);
+      const hasTarget = matched && (Array.isArray(matched.value) ? matched.value.length > 0 : Boolean(matched.value));
+      return hasTarget ? label : full;
+    });
+  }
+
+  window.D3DText = { escapeHtml, formatInlineLinks, stripInlineLinkMarkup };
+})();
+
 // Project Loading and Rendering
 document.addEventListener("DOMContentLoaded", () => {
   initHoloMenu();
@@ -9,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProjects(projectData.workbench, 'workbench-grid');
     renderProjects(projectData.archive, 'archive-grid');
     renderProjects(projectData.background_threads, 'background-threads-grid');
-  } else {
+  } else if (document.getElementById('workbench-grid')) {
     console.error("projectData is not defined. Ensure projects.js is loaded.");
   }
 });
@@ -137,13 +228,23 @@ function renderProjects(projects, gridId) {
     // Status chip class
     const chipClass = project.status.toUpperCase() === 'LIVE' ? 'chip live' : 'chip';
 
+    // Every project opens the shared detail page, filled in from projects.js
+    const detailHref = project.slug
+      ? `project.html?id=${encodeURIComponent(project.slug)}`
+      : (project.link || '#');
+    const previewRaw = window.D3DText
+      ? window.D3DText.stripInlineLinkMarkup(project.description || '', project.text_links)
+      : (project.description || '');
+    const previewSnippet = previewRaw.length > 150 ? previewRaw.substring(0, 147) + '...' : previewRaw;
+    const previewSafe = window.D3DText ? window.D3DText.escapeHtml(previewSnippet) : previewSnippet;
+
     article.innerHTML = `
-      <a href="${project.link || '#'}" class="holo-tile-link">
+      <a href="${detailHref}" class="holo-tile-link">
         <div class="tile-frame">
           ${imageHtml}
           <p class="mono">${project.id}</p>
           <h3>${project.title}</h3>
-          <p>${project.description.length > 150 ? project.description.substring(0, 147) + '...' : project.description}</p>
+          <p>${previewSafe}</p>
           <span class="${chipClass}">${project.status}</span>
         </div>
       </a>

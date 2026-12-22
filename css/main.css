@@ -434,15 +434,19 @@ footer {
   width: 78px;
   height: 196px;
   margin-right: -8px;
-  background: linear-gradient(90deg,
-      rgba(60, 246, 255, 0.52) 0%,
-      rgba(60, 246, 255, 0.24) 48%,
-      rgba(181, 107, 255, 0.14) 82%,
-      rgba(60, 246, 255, 0.04) 100%);
-  clip-path: polygon(0% 29%,
-      0% 39%,
-      100% 97%,
-      100% 3%);
+  background: linear-gradient(
+    90deg,
+    rgba(60, 246, 255, 0.52) 0%,
+    rgba(60, 246, 255, 0.24) 48%,
+    rgba(181, 107, 255, 0.14) 82%,
+    rgba(60, 246, 255, 0.04) 100%
+  );
+  clip-path: polygon(
+    0% 29%,
+    0% 39%,
+    100% 97%,
+    100% 3%
+  );
   filter: blur(2.5px);
   transform-origin: 0% 34%;
   transform: scaleX(0) scaleY(0.12);
@@ -722,6 +726,971 @@ h1 {
 
 .btn:hover {
   filter: brightness(1.12);
+}
+
+/* --------------------------------------------------------------------------
+   Holographic Projected Buttons
+   -------------------------------------------------------------------------- */
+
+.btn.holo-btn {
+  --holo-c: 60, 246, 255;      /* main hologram colour (RGB) */
+  --holo-c2: 181, 107, 255;    /* secondary fringe colour (RGB) */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: none;
+  color: rgb(var(--holo-c));
+  border: 1px solid rgba(var(--holo-c), 0.45);
+  background:
+    /* Corner brackets */
+    linear-gradient(rgb(var(--holo-c)), rgb(var(--holo-c))) top left / 12px 2px no-repeat,
+    linear-gradient(rgb(var(--holo-c)), rgb(var(--holo-c))) top left / 2px 12px no-repeat,
+    linear-gradient(rgb(var(--holo-c)), rgb(var(--holo-c))) bottom right / 12px 2px no-repeat,
+    linear-gradient(rgb(var(--holo-c)), rgb(var(--holo-c))) bottom right / 2px 12px no-repeat,
+    /* Translucent projected light body */
+    linear-gradient(180deg, rgba(var(--holo-c), 0.16), rgba(var(--holo-c), 0.04) 55%, rgba(var(--holo-c2), 0.1));
+  box-shadow:
+    0 0 14px rgba(var(--holo-c), 0.28),
+    0 0 32px rgba(var(--holo-c2), 0.14),
+    inset 0 0 18px rgba(var(--holo-c), 0.2);
+  text-shadow:
+    0 0 6px rgba(var(--holo-c), 0.85),
+    -1px 0 0 rgba(var(--holo-c2), 0.55),
+    1px 0 0 rgba(var(--holo-c), 0.45);
+  backdrop-filter: blur(4px);
+  animation: flicker 6s steps(2, end) infinite;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn.holo-btn.ghost {
+  --holo-c: 181, 107, 255;
+  --holo-c2: 60, 246, 255;
+  animation-delay: -2.7s;
+}
+
+/* Scanlines drifting through the projection */
+.btn.holo-btn::before {
+  content: "";
+  position: absolute;
+  inset: -16px 0 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(var(--holo-c), 0.2) 0 1px,
+    transparent 1px 4px
+  );
+  mix-blend-mode: screen;
+  animation: scan 2.4s linear infinite;
+  pointer-events: none;
+}
+
+/* Sweeping projector light band */
+.btn.holo-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(var(--holo-c), 0.32) 45%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(var(--holo-c), 0.32) 55%,
+    transparent
+  );
+  transform: skewX(-18deg);
+  animation: holoBtnSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn.holo-btn.ghost::after {
+  animation-delay: -2.1s;
+}
+
+.holo-btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+.btn.holo-btn:hover,
+.btn.holo-btn:focus-visible {
+  filter: none;
+  color: #ffffff;
+  border-color: rgba(var(--holo-c), 0.95);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 20px rgba(var(--holo-c), 0.55),
+    0 0 46px rgba(var(--holo-c2), 0.3),
+    inset 0 0 26px rgba(var(--holo-c), 0.38);
+  outline: none;
+}
+
+.btn.holo-btn:hover .holo-btn-text,
+.btn.holo-btn:focus-visible .holo-btn-text {
+  animation: holoTextGlitch 0.35s steps(2, end) 1;
+}
+
+.btn.holo-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes holoBtnSweep {
+  0%,
+  55% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes holoTextGlitch {
+  0% {
+    transform: translate(0);
+  }
+  25% {
+    transform: translate(-2px, 1px);
+    text-shadow: 2px 0 rgba(var(--holo-c2), 0.9), -2px 0 rgba(var(--holo-c), 0.9);
+  }
+  50% {
+    transform: translate(2px, -1px);
+  }
+  75% {
+    transform: translate(-1px, 0);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Creator Data Teaser (below hero buttons)
+   -------------------------------------------------------------------------- */
+
+.creator-teaser {
+  margin-top: 1.6rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid rgba(60, 246, 255, 0.35);
+}
+
+.creator-teaser-q {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.creator-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  text-shadow: 0 0 8px rgba(60, 246, 255, 0.6);
+  transition: color 0.2s ease, text-shadow 0.2s ease, letter-spacing 0.25s ease;
+}
+
+.creator-link:hover,
+.creator-link:focus-visible {
+  color: #ffffff;
+  letter-spacing: 0.2em;
+  text-shadow:
+    0 0 10px var(--cyan),
+    0 0 22px rgba(181, 107, 255, 0.7);
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   About / Creator Data Page
+   -------------------------------------------------------------------------- */
+
+.about-page {
+  padding: 6vh 6vw 8vh;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  text-shadow: 0 0 8px rgba(60, 246, 255, 0.5);
+}
+
+.about-back:hover,
+.about-back:focus-visible {
+  color: #ffffff;
+  text-shadow: 0 0 12px var(--cyan);
+  outline: none;
+}
+
+.about-classification {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+}
+
+.about-classification .status-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.about-hero h1 {
+  margin-top: 0.8rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.about-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.about-panel h2 {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--white);
+}
+
+.about-panel p {
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.fleet-list,
+.spec-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fleet-list {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.fleet-list li,
+.spec-list li {
+  padding: 0.85rem 1rem;
+  background: rgba(60, 246, 255, 0.05);
+  border: 1px solid rgba(60, 246, 255, 0.22);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.fleet-unit {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+}
+
+.fleet-name {
+  display: block;
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.spec-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--purple);
+  text-transform: uppercase;
+}
+
+.about-cta {
+  margin-top: 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Project Detail Page (project.html?id=...)
+   -------------------------------------------------------------------------- */
+
+.project-page {
+  width: 100%;
+  max-width: none;
+  padding: 6vh 0 8vh;
+  margin: 0;
+}
+
+#project-not-found {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6vh 6vw 8vh;
+}
+
+.project-page > .about-back {
+  margin-left: max(6vw, calc((100% - 1280px) / 2 + 6vw));
+}
+
+.project-page[hidden],
+.project-gallery[hidden],
+.gallery-thumbs[hidden],
+.gallery-nav[hidden],
+.project-pager[hidden] {
+  display: none;
+}
+
+.project-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  flex-wrap: wrap;
+  padding-left: max(6vw, calc((100% - 1280px) / 2 + 6vw));
+  padding-right: 0;
+}
+
+#project-not-found .project-hero {
+  padding-left: 0;
+}
+
+.project-hero-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.project-hero h1 {
+  margin-top: 0.8rem;
+}
+
+/* Category Hologram Projector Unit in Project Hero */
+.category-holo-unit {
+  --cat-c: 60, 246, 255;
+  --cat-c2: 181, 107, 255;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 100%;
+  margin-left: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
+}
+
+.cat-wall-mount {
+  position: relative;
+  width: 22px;
+  height: 68px;
+  margin-left: -4px;
+  flex-shrink: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cat-wall-mount .wall-strut,
+.cat-wall-mount .wall-conduit {
+  left: -6px;
+  right: 12px;
+}
+
+.category-holo-unit[data-category="archive"] {
+  --cat-c: 181, 107, 255;
+  --cat-c2: 60, 246, 255;
+}
+
+.category-holo-unit[data-category="background_threads"] {
+  --cat-c: 60, 246, 255;
+  --cat-c2: 122, 43, 255;
+}
+
+/* Unified Projection Field: Beam sits behind and flows through the holographic text */
+.cat-projection-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 6px 64px 6px 0;
+  perspective: 600px;
+}
+
+.cat-holo-projection {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  min-width: 190px;
+  padding: 0.62rem 0.95rem 0.68rem 1.05rem;
+  isolation: isolate;
+  overflow: hidden;
+  border: none;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+    270deg,
+    rgba(var(--cat-c), 0.9),
+    rgba(var(--cat-c), 0.45) 55%,
+    rgba(var(--cat-c2), 0.12) 90%,
+    transparent 100%
+  ) 1;
+  background: linear-gradient(
+    270deg,
+    rgba(var(--cat-c), 0.14) 0%,
+    rgba(var(--cat-c), 0.05) 65%,
+    transparent 100%
+  );
+  transform-origin: right center;
+  transform: rotateY(10deg);
+  animation:
+    catHoloMaterialize 0.5s cubic-bezier(0.16, 1, 0.3, 1) both,
+    flicker 7s steps(2, end) 0.5s infinite;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    border-image 0.25s ease;
+}
+
+/* Bright right-side optical focal edge where the beam hits the holographic plane */
+.cat-holo-projection::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  right: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(var(--cat-c), 0.9) 25%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(var(--cat-c), 0.9) 75%,
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(var(--cat-c), 0.85);
+  pointer-events: none;
+}
+
+.cat-holo-projection::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -65%;
+  width: 42%;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(var(--cat-c), 0.28) 45%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(var(--cat-c), 0.28) 55%,
+    transparent
+  );
+  transform: skewX(-18deg);
+  animation: holoBtnSweep 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cat-holo-scanlines {
+  position: absolute;
+  inset: -16px 0 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(var(--cat-c), 0.16) 0 1.5px,
+    transparent 1.5px 5px
+  );
+  mix-blend-mode: screen;
+  animation: scan 2.8s linear infinite;
+  pointer-events: none;
+}
+
+.cat-holo-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: rgb(var(--cat-c));
+  text-shadow: 0 0 8px rgba(var(--cat-c), 0.75);
+}
+
+.cat-holo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(var(--cat-c));
+  box-shadow: 0 0 8px rgb(var(--cat-c));
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.cat-holo-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow:
+    0 0 12px rgba(var(--cat-c), 0.9),
+    -1.5px 0 0 rgba(var(--cat-c2), 0.65),
+    1.5px 0 0 rgba(var(--cat-c), 0.7),
+    0 0 26px rgba(var(--cat-c2), 0.45);
+}
+
+.category-holo-unit:hover .cat-holo-projection,
+.cat-holo-projection:focus-visible {
+  background: linear-gradient(
+    270deg,
+    rgba(var(--cat-c), 0.24) 0%,
+    rgba(var(--cat-c), 0.09) 65%,
+    transparent 100%
+  );
+  border-image: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(var(--cat-c), 0.7) 60%,
+    rgba(var(--cat-c2), 0.2) 92%,
+    transparent 100%
+  ) 1;
+  transform: rotateY(4deg) translateX(-3px);
+  outline: none;
+}
+
+/* Volumetric Light Cone fanning seamlessly from nozzle through the Category Hologram */
+.cat-projector-cone {
+  position: absolute;
+  inset: 0 -10px 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    270deg,
+    rgba(var(--cat-c), 0.56) 0%,
+    rgba(var(--cat-c), 0.26) 22%,
+    rgba(var(--cat-c2), 0.14) 62%,
+    transparent 100%
+  );
+  clip-path: polygon(
+    100% 34%,
+    100% 66%,
+    0% 100%,
+    0% 0%
+  );
+  mix-blend-mode: screen;
+  filter: blur(1.5px);
+  transform-origin: 100% 50%;
+  animation: catBeamIgnite 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: filter 0.28s ease;
+}
+
+.category-holo-unit:hover .cat-projector-cone {
+  filter: blur(1.5px) brightness(1.25);
+}
+
+.cat-beam-scanlines {
+  position: absolute;
+  inset: -16px 0 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(212, 254, 255, 0.3) 0 1.5px,
+    transparent 1.5px 6px
+  );
+  mix-blend-mode: screen;
+  animation: scan 2.8s linear infinite;
+}
+
+.cat-projector-rig {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 84px;
+  margin-left: -10px;
+  flex-shrink: 0;
+  overflow: visible;
+  filter:
+    drop-shadow(-4px 6px 12px rgba(0, 0, 0, 0.88))
+    drop-shadow(-3px 0 10px rgba(60, 246, 255, 0.22));
+}
+
+.cat-lens-core {
+  filter: drop-shadow(-3px 0 6px var(--cyan)) drop-shadow(-6px 0 12px var(--white));
+}
+
+.cat-cooling-vents {
+  opacity: 0.78;
+  filter: drop-shadow(0 0 5px var(--cyan));
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.cat-mid-flap.top {
+  transform-box: view-box;
+  transform-origin: 76px 26px;
+  transform: rotate(14deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-mid-flap.bottom {
+  transform-box: view-box;
+  transform-origin: 76px 94px;
+  transform: rotate(-14deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-emitter-flap.top {
+  transform-box: view-box;
+  transform-origin: 25px 36px;
+  transform: rotate(18deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-emitter-flap.bottom {
+  transform-box: view-box;
+  transform-origin: 25px 84px;
+  transform: rotate(-18deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-holo-unit:hover .cat-mid-flap.top {
+  transform: rotate(18deg);
+}
+
+.category-holo-unit:hover .cat-mid-flap.bottom {
+  transform: rotate(-18deg);
+}
+
+.category-holo-unit:hover .cat-emitter-flap.top {
+  transform: rotate(22deg);
+}
+
+.category-holo-unit:hover .cat-emitter-flap.bottom {
+  transform: rotate(-22deg);
+}
+
+.category-holo-unit:hover .cat-cooling-vents {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px var(--cyan));
+}
+
+@keyframes catHoloMaterialize {
+  from {
+    opacity: 0;
+    transform: rotateY(14deg) translateX(18px) scaleX(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(10deg) translateX(0) scaleX(1);
+  }
+}
+
+@keyframes catBeamIgnite {
+  from {
+    opacity: 0;
+    transform: scaleX(0) scaleY(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.project-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.4rem;
+  align-items: start;
+  max-width: 1280px;
+  margin: 1.6rem auto 0;
+  padding-inline: 6vw;
+}
+
+/* Image gallery */
+.project-gallery {
+  padding: 1rem;
+}
+
+.gallery-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgba(5, 8, 16, 0.85);
+  border: 1px solid rgba(60, 246, 255, 0.2);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.gallery-main-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.gallery-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0.92) contrast(1.1);
+}
+
+.gallery-main-img.glitch {
+  animation: fuzzy-glitch 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.gallery-scanlines {
+  position: absolute;
+  inset: -16px 0 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(60, 246, 255, 0.07) 0 1px,
+    transparent 1px 4px
+  );
+  mix-blend-mode: screen;
+  animation: scan 3s linear infinite;
+  pointer-events: none;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 56px;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--cyan);
+  background: rgba(5, 8, 16, 0.6);
+  border: 1px solid rgba(60, 246, 255, 0.4);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.gallery-nav.prev {
+  left: 0.6rem;
+}
+
+.gallery-nav.next {
+  right: 0.6rem;
+}
+
+.gallery-stage:hover .gallery-nav,
+.gallery-nav:focus-visible {
+  opacity: 1;
+}
+
+.gallery-nav:hover,
+.gallery-nav:focus-visible {
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(60, 246, 255, 0.55);
+  outline: none;
+}
+
+.gallery-counter {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--cyan);
+  text-shadow: 0 0 6px rgba(60, 246, 255, 0.7);
+  pointer-events: none;
+}
+
+.gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.gallery-thumb {
+  width: 84px;
+  height: 64px;
+  padding: 0;
+  background: rgba(5, 8, 16, 0.85);
+  border: 1px solid rgba(60, 246, 255, 0.22);
+  cursor: pointer;
+  opacity: 0.6;
+  overflow: hidden;
+  transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-thumb:hover,
+.gallery-thumb:focus-visible,
+.gallery-thumb.active {
+  opacity: 1;
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(60, 246, 255, 0.45);
+  outline: none;
+}
+
+/* Details panel */
+.project-description p {
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.inline-holo-link {
+  color: var(--cyan);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(60, 246, 255, 0.75);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-shadow:
+    0 0 8px rgba(60, 246, 255, 0.75),
+    0 0 16px rgba(60, 246, 255, 0.35);
+  transition: color 0.2s ease, text-shadow 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.inline-holo-link:hover,
+.inline-holo-link:focus-visible {
+  color: #ffffff;
+  text-decoration-color: var(--white);
+  text-shadow:
+    0 0 10px var(--cyan),
+    0 0 22px rgba(60, 246, 255, 0.85),
+    0 0 32px rgba(181, 107, 255, 0.55);
+  outline: none;
+}
+
+.project-links-head {
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(60, 246, 255, 0.18);
+}
+
+.project-links {
+  margin-top: 0.6rem;
+}
+
+.project-no-links {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Previous / next project */
+.project-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  max-width: 1280px;
+  margin: 2.4rem auto 0;
+  padding-inline: 6vw;
+}
+
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.2rem;
+  background: rgba(8, 12, 24, 0.72);
+  border: 1px solid rgba(60, 246, 255, 0.25);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pager-link.next {
+  text-align: right;
+}
+
+.pager-link:hover,
+.pager-link:focus-visible {
+  border-color: var(--cyan);
+  box-shadow: inset 0 0 22px rgba(60, 246, 255, 0.15);
+  outline: none;
+}
+
+.pager-dir {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+}
+
+.pager-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .project-hero {
+    gap: 1.2rem;
+  }
+
+  .project-hero-copy {
+    padding-right: 6vw;
+  }
+
+  .category-holo-unit {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .cat-projection-field {
+    padding: 4px 40px 4px 6vw;
+    flex: 1 1 auto;
+  }
+
+  .cat-holo-projection {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .cat-projector-rig {
+    width: 70px;
+    height: 72px;
+  }
+
+  .cat-wall-mount {
+    width: 18px;
+    height: 58px;
+  }
+
+  .project-layout,
+  .project-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager-link.next {
+    text-align: left;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================================================================

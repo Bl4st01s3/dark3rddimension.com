@@ -5,15 +5,21 @@
 
 const projectDataExamples = {
   "workbench": [
-    // EXAMPLE 1: Multi-line description and image folder with counts
-    // This is the most complex setup. It requires backticks (`) for the description
-    // if it spans multiple lines. It also uses `image_folder` and `counts` to automatically
-    // load multiple images with different extensions (e.g. 1.jpg, 2.jpg, 1.png).
+    // EXAMPLE 1: Multi-line description, inline text links, image folder with counts, and link buttons
+    // This is the most complete setup:
+    // - `slug` is the web address ID used by `project.html?id=<slug>` (lowercase, dashes, no spaces).
+    // - Backticks (`) are required around `description` when it spans multiple lines.
+    // - `text_links` turns `[word]` or `[group of words]` inside `description` into glowing inline hyperlinks.
+    //   If you use `[here]` multiple times, either list its URLs in order (`"here": ["url1", "url2"]`)
+    //   OR give each one a name like `[here|mirror]` -> `"mirror": "url"`.
+    // - `image_folder` and `counts` automatically load numbered images (1.jpg, 2.jpg, 1.png).
+    // - `links` holds `{ "label": "...", "url": "..." }` objects separated by commas for the buttons at the bottom.
     {
+      "slug": "complex-project-example",
       "id": "EX 01",
       "title": "Complex Project Example",
       "description": `This is a description that
-spans multiple lines.
+spans multiple lines. Find the 3D files [here], the source code [here], or another resource [here|mirror].
 
 You MUST use backticks (\`) instead of normal quotes (" or ') to enclose this string,
 otherwise the JavaScript will break and the page will be blank!`,
@@ -23,14 +29,30 @@ otherwise the JavaScript will break and the page will be blank!`,
         "jpg": 2, // This will look for 1.jpg and 2.jpg
         "png": 1  // This will look for 1.png
       },
-      "link": "projects/complex-project.html"
+      "text_links": {
+        "here": [
+          "https://example.com/files",
+          "https://example.com/code"
+        ],
+        "mirror": "https://example.com/mirror"
+      },
+      "links": [
+        {
+          "label": "Download Files",
+          "url": "https://example.com/download"
+        },
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/example/repo"
+        }
+      ]
     },
 
-    // EXAMPLE 2: Single line description and simple images array
-    // This is the simplest setup. If your description is just one line, you can use
-    // standard double quotes ("). If you only have one or a few images, you can list
-    // them directly in the `images` array.
+    // EXAMPLE 2: Single-line description, explicit images array, and a single link
+    // If your description is just one line, you can use standard double quotes (").
+    // If you only have one link, put one `{ "label": "...", "url": "..." }` block inside `links`.
     {
+      "slug": "simple-project-example",
       "id": "EX 02",
       "title": "Simple Project Example",
       "description": "This is a simple single-line description.",
@@ -39,17 +61,23 @@ otherwise the JavaScript will break and the page will be blank!`,
         "assets/SimpleProject/main.jpg",
         "assets/SimpleProject/alt.png"
       ],
-      "link": "projects/simple-project.html"
+      "links": [
+        {
+          "label": "Project Link",
+          "url": "https://example.com/project"
+        }
+      ]
     },
 
-    // EXAMPLE 3: No images
-    // If a project doesn't have any images yet, you can omit the image properties.
+    // EXAMPLE 3: No images and no links yet
+    // If a project doesn't have images or public links yet, omit image fields and set `"links": []`.
     {
+      "slug": "text-only-project",
       "id": "EX 03",
       "title": "Text Only Project",
-      "description": "This project has no images. The system will handle it gracefully.",
+      "description": "This project has no images or links yet. The system will handle it gracefully.",
       "status": "STANDBY",
-      "link": "projects/text-only.html"
+      "links": []
     }
   ]
 };
